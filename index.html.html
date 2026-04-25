@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manikanta | SOC Analyst Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#060a0f;
+  --surface:#0d1520;
+  --surface2:#111d2e;
+  --accent:#00d4ff;
+  --accent2:#7b61ff;
+  --text:#e8f4f8;
+  --muted:#5a7a8a;
+  --border:#1a3040;
+  --green:#00e5a0;
+}
+body{background:var(--bg);color:var(--text);font-family:'Syne',sans-serif;overflow-x:hidden}
+.mono{font-family:'Space Mono',monospace}
+
+/* NAV */
+nav{display:flex;justify-content:space-between;align-items:center;padding:1.5rem 4rem;border-bottom:1px solid var(--border);position:sticky;top:0;background:rgba(6,10,15,0.95);backdrop-filter:blur(10px);z-index:100}
+.logo{font-weight:800;font-size:1.1rem;letter-spacing:0.08em;color:var(--accent);font-family:'Space Mono',monospace}
+.nav-links{display:flex;gap:2rem}
+.nav-links a{text-decoration:none;color:var(--muted);font-size:0.82rem;letter-spacing:0.1em;text-transform:uppercase;transition:color 0.2s}
+.nav-links a:hover{color:var(--accent)}
+
+/* HERO */
+.hero{display:grid;grid-template-columns:1fr 1fr;min-height:90vh;padding:0 4rem}
+.hero-left{display:flex;flex-direction:column;justify-content:center;padding-right:4rem;border-right:1px solid var(--border)}
+.hero-right{display:flex;flex-direction:column;justify-content:center;padding-left:4rem}
+.status-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(0,212,255,0.08);border:1px solid rgba(0,212,255,0.25);border-radius:2rem;padding:0.4rem 1rem;font-size:0.72rem;letter-spacing:0.12em;color:var(--accent);margin-bottom:2rem;font-family:'Space Mono',monospace}
+.status-dot{width:7px;height:7px;border-radius:50%;background:var(--green);flex-shrink:0;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(0,229,160,0.5)}50%{opacity:0.7;box-shadow:0 0 0 6px rgba(0,229,160,0)}}
+h1{font-size:3.6rem;font-weight:800;line-height:1.05;letter-spacing:-0.02em;margin-bottom:1.5rem}
+h1 .accent{color:var(--accent)}
+.hero-desc{font-size:1rem;color:var(--muted);line-height:1.9;max-width:460px;margin-bottom:2.5rem}
+.cta-row{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-primary{background:var(--accent);color:#000;padding:0.85rem 2rem;border-radius:4px;font-weight:700;text-decoration:none;font-size:0.88rem;letter-spacing:0.05em;transition:all 0.2s;font-family:'Syne',sans-serif}
+.btn-primary:hover{background:#00b8de;transform:translateY(-2px)}
+.btn-outline{border:1px solid var(--border);color:var(--text);padding:0.85rem 2rem;border-radius:4px;font-weight:600;font-size:0.88rem;letter-spacing:0.05em;text-decoration:none;transition:all 0.2s;font-family:'Syne',sans-serif;display:inline-block}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent)}
+
+/* TERMINAL */
+.terminal{background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.terminal-bar{background:var(--surface2);padding:0.7rem 1.2rem;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--border)}
+.dot{width:12px;height:12px;border-radius:50%}
+.dot.r{background:#ff5f57}.dot.y{background:#febc2e}.dot.g{background:#28c840}
+.terminal-title{font-family:'Space Mono',monospace;font-size:0.68rem;color:var(--muted);margin-left:auto;margin-right:auto}
+.terminal-body{padding:1.8rem;font-family:'Space Mono',monospace;font-size:0.78rem;line-height:2.1}
+.t-line{color:var(--muted)}
+.t-cmd{color:var(--green)}
+.t-val{color:var(--accent)}
+.t-ok{color:var(--green)}
+.t-err{color:#ff6b6b}
+.t-cursor{display:inline-block;width:8px;height:14px;background:var(--accent);animation:blink 1s step-end infinite;vertical-align:middle}
+@keyframes blink{50%{opacity:0}}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.stat{padding:2.5rem 4rem;border-right:1px solid var(--border)}
+.stat:last-child{border-right:none}
+.stat-num{font-size:2.8rem;font-weight:800;color:var(--accent);font-family:'Space Mono',monospace}
+.stat-label{font-size:0.75rem;color:var(--muted);letter-spacing:0.12em;text-transform:uppercase;margin-top:0.4rem}
+
+/* SECTIONS */
+section{padding:5rem 4rem}
+.sec-header{display:flex;align-items:center;gap:1rem;margin-bottom:0.8rem}
+.sec-tag{font-family:'Space Mono',monospace;font-size:0.68rem;color:var(--accent);letter-spacing:0.15em}
+.sec-line{flex:1;height:1px;background:var(--border)}
+h2{font-size:2.2rem;font-weight:800;margin-bottom:0.5rem}
+.sec-sub{color:var(--muted);font-size:0.9rem;line-height:1.8;margin-bottom:2.5rem}
+
+/* SKILLS */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:1rem}
+.skill-card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1.3rem 1.5rem;transition:all 0.3s;cursor:default}
+.skill-card:hover{border-color:var(--accent);background:var(--surface2);transform:translateY(-4px)}
+.skill-icon{font-size:1.4rem;margin-bottom:0.7rem}
+.skill-name{font-size:0.92rem;font-weight:600;margin-bottom:0.3rem}
+.skill-level{font-family:'Space Mono',monospace;font-size:0.64rem;color:var(--muted);letter-spacing:0.08em}
+.skill-bar{height:2px;background:var(--border);border-radius:2px;margin-top:0.9rem;overflow:hidden}
+.skill-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+
+/* EXPERIENCE */
+.exp-card{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;padding:2rem 2.5rem;display:flex;justify-content:space-between;gap:2rem;transition:border-color 0.3s}
+.exp-card:hover{border-color:rgba(0,212,255,0.5)}
+.exp-role{font-size:1.15rem;font-weight:700;margin-bottom:0.4rem}
+.exp-company{font-size:0.9rem;color:var(--accent);margin-bottom:0.8rem}
+.exp-desc{font-size:0.85rem;color:var(--muted);line-height:1.9}
+.exp-meta{text-align:right;flex-shrink:0}
+.exp-date{font-family:'Space Mono',monospace;font-size:0.72rem;color:var(--muted);white-space:nowrap}
+.exp-loc{font-size:0.75rem;color:var(--muted);margin-top:0.4rem;white-space:nowrap}
+
+/* CERTS */
+.certs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.2rem}
+.cert-card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:1.6rem;display:flex;gap:1.2rem;align-items:flex-start;transition:all 0.3s}
+.cert-card:hover{border-color:var(--accent2);transform:translateY(-3px)}
+.cert-badge{width:46px;height:46px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0}
+.cert-name{font-size:0.92rem;font-weight:600;margin-bottom:0.4rem;line-height:1.4}
+.cert-issuer{font-family:'Space Mono',monospace;font-size:0.68rem;color:var(--muted);letter-spacing:0.05em}
+
+/* EDUCATION */
+.edu-grid{display:flex;flex-direction:column;gap:1rem}
+.edu-card{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:0 8px 8px 0;padding:1.6rem 2rem;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.edu-degree{font-size:0.98rem;font-weight:600;margin-bottom:0.3rem}
+.edu-school{font-size:0.85rem;color:var(--accent)}
+.edu-year{font-family:'Space Mono',monospace;font-size:0.72rem;color:var(--muted);white-space:nowrap}
+
+/* CONTACT */
+.contact-box{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:3.5rem;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.contact-headline{font-size:2.2rem;font-weight:800;line-height:1.2;margin-bottom:1.2rem}
+.contact-sub{font-size:0.9rem;color:var(--muted);line-height:1.9}
+.contact-links{display:flex;flex-direction:column;gap:0.9rem}
+.contact-item{display:flex;align-items:center;gap:1rem;padding:1rem 1.3rem;background:var(--surface2);border:1px solid var(--border);border-radius:6px;text-decoration:none;color:var(--text);transition:all 0.2s}
+.contact-item:hover{border-color:var(--accent);color:var(--accent)}
+.contact-item-icon{font-size:1rem;width:22px;flex-shrink:0}
+.contact-item-label{font-size:0.83rem;word-break:break-all}
+
+/* FOOTER */
+footer{padding:2rem 4rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+.footer-copy{font-family:'Space Mono',monospace;font-size:0.68rem;color:var(--muted)}
+
+/* DARK BG SECTIONS */
+.section-dark{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+
+/* RESPONSIVE */
+@media(max-width:960px){
+  nav{padding:1rem 1.5rem}
+  .nav-links{gap:1.2rem}
+  .hero{grid-template-columns:1fr;padding:3rem 1.5rem;min-height:auto;gap:3rem}
+  .hero-left{padding-right:0;border-right:none}
+  .hero-right{padding-left:0}
+  h1{font-size:2.4rem}
+  .stats{grid-template-columns:1fr}
+  .stat{padding:1.5rem 2rem;border-right:none;border-bottom:1px solid var(--border)}
+  .stat:last-child{border-bottom:none}
+  section{padding:3rem 1.5rem}
+  .contact-box{grid-template-columns:1fr;gap:2rem;padding:2rem}
+  .exp-card{flex-direction:column;gap:0.5rem}
+  .exp-meta{text-align:left}
+  .edu-card{flex-direction:column;gap:0.4rem;align-items:flex-start}
+  footer{flex-direction:column;gap:0.5rem;text-align:center;padding:1.5rem}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">JANAKI RAM.SOC</div>
+  <div class="nav-links">
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#certs">Certs</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="about" style="padding-top:0;padding-bottom:0">
+  <div class="hero-left">
+    <div class="status-badge"><span class="status-dot"></span>Open to Opportunities</div>
+    <h1>Aspiring<br/><span class="accent">SOC Analyst</span><br/>&amp; Cyber<br/>Defender</h1>
+    <p class="hero-desc">Dedicated to incident response, SIEM, and digital safety. Turning threats into resolved tickets and vulnerabilities into lessons learned.</p>
+    <div class="cta-row">
+      <a href="mailto:saimanikantagowdnaidu0877@gmail.com" class="btn-primary">Get In Touch</a>
+      <a href="https://www.linkedin.com/in/naidujanakiram" class="btn-outline" target="_blank">LinkedIn ↗</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="terminal">
+      <div class="terminal-bar">
+        <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+        <span class="terminal-title">analyst@manikanta:~$</span>
+      </div>
+      <div class="terminal-body">
+        <div class="t-line">$ <span class="t-cmd">whoami</span></div>
+        <div class="t-val">Naidu Janaki Ramanjaneya Sai Manikanta</div>
+        <br/>
+        <div class="t-line">$ <span class="t-cmd">cat profile.json</span></div>
+        <div class="t-val">{</div>
+        <div class="t-val">&nbsp;&nbsp;"role":&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"SOC Analyst (Aspiring)",</div>
+        <div class="t-val">&nbsp;&nbsp;"location": "Hyderabad, India",</div>
+        <div class="t-val">&nbsp;&nbsp;"degree":&nbsp;&nbsp;"B.Tech Cybersecurity",</div>
+        <div class="t-val">&nbsp;&nbsp;"status":&nbsp;&nbsp;<span class="t-ok">"active"</span></div>
+        <div class="t-val">}</div>
+        <br/>
+        <div class="t-line">$ <span class="t-cmd">run threat-scan --target self</span></div>
+        <div class="t-ok">✓ SIEM monitoring: ready</div>
+        <div class="t-ok">✓ Incident response: trained</div>
+        <div class="t-ok">✓ Digital forensics: in progress</div>
+        <div class="t-err">✗ Full-time role: not yet filled</div>
+        <br/>
+        <div class="t-line">$ <span class="t-cursor"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat">
+    <div class="stat-num">3+</div>
+    <div class="stat-label">Years of Study</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">3</div>
+    <div class="stat-label">Certifications</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">100%</div>
+    <div class="stat-label">Dedication</div>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="sec-header">
+    <span class="sec-tag">// 01. SKILLS</span>
+    <div class="sec-line"></div>
+  </div>
+  <h2>Core Competencies</h2>
+  <p class="sec-sub">Cybersecurity foundations built through coursework, simulations, and real-world business experience.</p>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-icon">🛡️</div>
+      <div class="skill-name">Incident Response</div>
+      <div class="skill-level">INTERMEDIATE</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:65%"></div></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">📊</div>
+      <div class="skill-name">SIEM Tools</div>
+      <div class="skill-level">LEARNING</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:50%"></div></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🔍</div>
+      <div class="skill-name">Threat Detection</div>
+      <div class="skill-level">INTERMEDIATE</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:60%"></div></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🌐</div>
+      <div class="skill-name">Digital Safety</div>
+      <div class="skill-level">PROFICIENT</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🔐</div>
+      <div class="skill-name">Cybersecurity</div>
+      <div class="skill-level">B.TECH CORE</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:70%"></div></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">📈</div>
+      <div class="skill-name">Digital Marketing</div>
+      <div class="skill-level">PROFICIENT</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🤝</div>
+      <div class="skill-name">Business Dev</div>
+      <div class="skill-level">EXPERIENCED</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:78%"></div></div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">⚙️</div>
+      <div class="skill-name">Dev & Technology</div>
+      <div class="skill-level">ACCENTURE SIM</div>
+      <div class="skill-bar"><div class="skill-fill" style="width:55%"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="section-dark">
+  <div class="sec-header">
+    <span class="sec-tag">// 02. EXPERIENCE</span>
+    <div class="sec-line"></div>
+  </div>
+  <h2>Work History</h2>
+  <div style="margin-top:2rem">
+    <div class="exp-card">
+      <div>
+        <div class="exp-role">Business Development Associate</div>
+        <div class="exp-company">TEACHNOOK — Teachscape Online Learning Services Pvt. Ltd.</div>
+        <div class="exp-desc">Drove business growth and client acquisition in the online education space. Developed strong communication, negotiation, and lead generation skills while working in a fast-paced startup environment in Bangalore.</div>
+      </div>
+      <div class="exp-meta">
+        <div class="exp-date">Nov 2024 – Mar 2025</div>
+        <div class="exp-loc">Bangalore, Karnataka</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTS -->
+<section id="certs">
+  <div class="sec-header">
+    <span class="sec-tag">// 03. CERTIFICATIONS</span>
+    <div class="sec-line"></div>
+  </div>
+  <h2>Certifications &amp; Simulations</h2>
+  <p class="sec-sub">Industry-recognized simulations and memberships that validate real-world cybersecurity skills.</p>
+  <div class="certs-grid">
+    <div class="cert-card">
+      <div class="cert-badge" style="background:rgba(0,212,255,0.1)">🔒</div>
+      <div>
+        <div class="cert-name">Cyber Job Simulation</div>
+        <div class="cert-issuer">DELOITTE AUSTRALIA</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-badge" style="background:rgba(123,97,255,0.1)">💻</div>
+      <div>
+        <div class="cert-name">Developer &amp; Technology Job Simulation</div>
+        <div class="cert-issuer">ACCENTURE UK</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-badge" style="background:rgba(0,229,160,0.1)">🏅</div>
+      <div>
+        <div class="cert-name">SOC Member Certification</div>
+        <div class="cert-issuer">SECURITY OPERATIONS CENTER</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" class="section-dark">
+  <div class="sec-header">
+    <span class="sec-tag">// 04. EDUCATION</span>
+    <div class="sec-line"></div>
+  </div>
+  <h2>Academic Background</h2>
+  <div class="edu-grid" style="margin-top:2rem">
+    <div class="edu-card">
+      <div>
+        <div class="edu-degree">Bachelor of Technology — Cybersecurity</div>
+        <div class="edu-school">Ramachandra College of Engineering (RCEE)</div>
+      </div>
+      <div class="edu-year">2022 – 2025</div>
+    </div>
+    <div class="edu-card" style="border-left-color:var(--accent2)">
+      <div>
+        <div class="edu-degree">Diploma — Electrical, Electronics &amp; Communications Engineering</div>
+        <div class="edu-school">Sir C R Reddy Polytechnic College</div>
+      </div>
+      <div class="edu-year">2019 – 2022</div>
+    </div>
+    <div class="edu-card" style="border-left-color:var(--green)">
+      <div>
+        <div class="edu-degree">SSC (Secondary School Certificate)</div>
+        <div class="edu-school">Sri Sarvani Public School</div>
+      </div>
+      <div class="edu-year">Jul 2018 – Mar 2019</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="sec-header">
+    <span class="sec-tag">// 05. CONTACT</span>
+    <div class="sec-line"></div>
+  </div>
+  <div class="contact-box">
+    <div>
+      <div class="contact-headline">Let's Build a<br/><span style="color:var(--accent)">Safer Web</span><br/>Together.</div>
+      <p class="contact-sub">I'm actively seeking SOC Analyst, cybersecurity intern, or related roles. Reach out — let's connect and discuss how I can contribute to your team's security mission.</p>
+    </div>
+    <div class="contact-links">
+      <a href="mailto:saimanikantagowdnaidu0877@gmail.com" class="contact-item">
+        <span class="contact-item-icon">✉️</span>
+        <span class="contact-item-label">saimanikantagowdnaidu0877@gmail.com</span>
+      </a>
+      <a href="https://www.linkedin.com/in/naidujanakiram" class="contact-item" target="_blank">
+        <span class="contact-item-icon">💼</span>
+        <span class="contact-item-label">linkedin.com/in/naidujanakiram</span>
+      </a>
+      <a href="https://naidumanikantawlhvu46.gamma.site/" class="contact-item" target="_blank">
+        <span class="contact-item-icon">🌐</span>
+        <span class="contact-item-label">naidumanikantawlhvu46.gamma.site</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="footer-copy">© 2025 Naidu Janaki Ramanjaneya Sai Manikanta</span>
+  <span class="footer-copy">Hyderabad, Telangana, India</span>
+</footer>
+
+</body>
+</html>
